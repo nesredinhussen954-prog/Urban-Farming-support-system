@@ -1,0 +1,8 @@
+<%@ page import="java.util.*" %><%@ page import="com.urbanfarming.model.User" %><%@ page contentType="text/html;charset=UTF-8" %>
+<% User user=(User)session.getAttribute("user"); List<Map<String,Object>> plots=(List<Map<String,Object>>)request.getAttribute("plots"); %>
+<!DOCTYPE html><html><head><title>Farm plots</title><link rel="stylesheet" href="css/style.css"></head><body><header><a class="brand" href="dashboard">🌱 Urban Farming</a><a href="logout">Logout</a></header>
+<main class="container"><a href="dashboard">← Dashboard</a><h1>Farm plots</h1><p class="muted">Register and review growing areas.</p>
+<% if(user.getRole().equals("FARMER")){ %><section class="panel"><h2>Add a plot</h2><form class="plot-form" method="post" action="plots"><label>Plot name</label><input name="plotName" required><label>Location</label><input name="location"><label>Area (m²)</label><input type="number" step="0.01" min="0.01" name="area" required><label>Soil type</label><input name="soilType"><button type="submit">Save plot</button></form></section><% } %>
+<section class="panel"><h2>Registered plots</h2><div class="table-wrap"><table><tr><th>Name</th><th>Location</th><th>Area (m²)</th><th>Soil</th><% if(user.getRole().equals("ADMIN")||user.getRole().equals("MANAGER")){ %><th>Farmer</th><% } %></tr>
+<% if(plots.isEmpty()){ %><tr><td colspan="5">No plots have been registered yet.</td></tr><% } for(Map<String,Object> p:plots){ %><tr><td><%=p.get("name")%></td><td><%=p.get("location")%></td><td><%=p.get("area")%></td><td><%=p.get("soil")%></td><% if(user.getRole().equals("ADMIN")||user.getRole().equals("MANAGER")){ %><td><%=p.get("farmer")%></td><% } %></tr><% } %>
+</table></div></section></main></body></html>
